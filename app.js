@@ -1,7 +1,15 @@
 const express = require("express");
+const DBConnection = require("./config/db");
 const dotenv = require("dotenv").config();
+const categoryRoute = require("./routes/categoryRoutes");
+const productRoute = require("./routes/productRoutes");
+const bodyParser = require("body-parser");
+const cookieParser = require("cookie-parser");
+const cors = require("cors");
 
 const app = express();
+
+DBConnection();
 
 const students = [
   { id: 1, name: "John Doe", email: "johndoe@gmail.com" },
@@ -20,6 +28,13 @@ stud.map((v) => {
 });
 
 app.use(express.json());
+app.use(bodyParser.json());
+app.use(cookieParser());
+app.use(express.urlencoded({ extended: false }));
+app.use(cors());
+app.use(express.static("public"));
+app.use("/api/category", categoryRoute);
+app.use("/api/products", productRoute);
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
